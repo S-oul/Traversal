@@ -18,8 +18,8 @@ namespace Game.Scripts
         [SerializeField] string FEN_Notation;
         [SerializeField] private GameObject circlePrefab;
         
-        [SerializeField] private Player redPlayer;
-        [SerializeField] private Player bluePlayer;
+        [SerializeField] private Player _redPlayer;
+        [SerializeField] private Player _bluePlayer;
         
         private readonly Graph _graph = new();
         
@@ -55,6 +55,11 @@ namespace Game.Scripts
             get => _redExtension;
             set => _redExtension = value;
         }
+
+        public Player redPlayer => _redPlayer;
+
+        public Player bluePlayer => _bluePlayer;
+
         #endregion
 
         private void Start()
