@@ -264,6 +264,8 @@ namespace Game.Scripts
             
             piece.Stack = newStack;
             piece.transform.position = ToBoardCoordinatePiece(piece, newStack);
+
+            print(piece.toAlphabet());
         }
 
         private static readonly (int dx, int dy)[] Directions = 

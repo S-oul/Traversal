@@ -48,8 +48,9 @@ namespace Game.Scripts
 
         public abstract char AlgebraicNotation();
 
-        public void toAlphabet()
+        public string toAlphabet()
         {
+            return AlgebraicNotation() + Stack.AlgebraicPosition();
         }
 
         public float GetMidHeight()

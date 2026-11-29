@@ -5,6 +5,7 @@ public class GroundStack : MonoBehaviour
 {
     private const float SPACE_BETWEEN_TILES = 0.25f;
     private const int MAX_LEVEL = 30;
+    const string COL = "abcdefghji";
 
     private Vector2Int gridPos;
 
@@ -40,5 +41,10 @@ public class GroundStack : MonoBehaviour
     {
         if(Level == 0) return SPACE_BETWEEN_TILES;
         return (Level - 1) * SPACE_BETWEEN_TILES;
+    }
+
+    public string AlgebraicPosition()
+    {
+        return COL[gridPos.y] + gridPos.x.ToString();
     }
 }
