@@ -1,8 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -17,28 +15,27 @@ namespace Game.Scripts
         [SerializeField] private Dictionary<Piece, GroundStack> _pieceGroundStack;
         [SerializeField] private Dictionary<Vector2Int, Piece> _positionPiece;
         [SerializeField] private Dictionary<GameObject, GroundStack> _circleStack;
+        [SerializeField] string FEN_Notation;
+        [SerializeField] private GameObject circlePrefab;
+        
         [SerializeField] private Player redPlayer;
         [SerializeField] private Player bluePlayer;
-        [SerializeField] string FEN_Notation;
         
         private readonly Graph _graph = new();
-        private List<Piece> _team1 = new();
-        private List<Piece> _team2 = new();
         
         private int _boardSize = 10;
         public GameObject boardObject;
         
-        [SerializeField] private GameObject circlePrefab;
-        private List<GameObject> circlePreFabs;
+        private List<GameObject> _circlePreFabs;
         
-        HashSet<Vector2Int> usedPositions = new HashSet<Vector2Int>();
+        HashSet<Vector2Int> _usedPositions = new HashSet<Vector2Int>();
 
         private GroundStack[] _blueExtension;
         private GroundStack[] _redExtension;
 
-        private int pieceOutCount = 0;
-        private int scoreBlue = 0;
-        private int scoreRed = 0;
+        private int _pieceOutCount ;
+        private int _scoreBlue;
+        private int _scoreRed ;
         
         #endregion
         #region getters
@@ -58,13 +55,12 @@ namespace Game.Scripts
             get => _redExtension;
             set => _redExtension = value;
         }
-
         #endregion
 
         private void Start()
         {
             GameObject container = new GameObject("CirclesContainer"); 
-            circlePreFabs = new List<GameObject>();
+            _circlePreFabs = new List<GameObject>();
 
             
             for (int i = 0; i <= 200; i++)
@@ -72,29 +68,28 @@ namespace Game.Scripts
                 GameObject circle = Instantiate(circlePrefab, new Vector3(-100, 0, -100), Quaternion.Euler(90,0,0));
                 circle.SetActive(false);
                 circle.transform.SetParent(container.transform);
-                circlePreFabs.Add(circle);
+                _circlePreFabs.Add(circle);
             }
             // SetUpBoard();
         }
 
         public void OnPieceOut(Piece piece)
         {
-            pieceOutCount++;
+            _pieceOutCount++;
             if (piece.Player == redPlayer)
             {
-                scoreRed += piece.Attack;
+                _scoreRed += piece.Attack;
             }
 
             if (piece.Player == bluePlayer)
             {
-                scoreBlue += piece.Attack;
+                _scoreBlue += piece.Attack;
             }
 
-            if (pieceOutCount == 2)
+            if (_pieceOutCount == 2)
             {
-                Debug.Log("TA GM");
-                Debug.Log("Red = " + scoreRed);
-                Debug.Log("Blue = " + scoreBlue);
+                Debug.Log("Red = " + _scoreRed);
+                Debug.Log("Blue = " + _scoreBlue);
             }
         }
         
@@ -103,15 +98,16 @@ namespace Game.Scripts
         {
             _circleStack = new();
             FEN_Notation = "";
+            
             boardHeights = new int[_boardSize, _boardSize];
             board = new GroundStack[_boardSize, _boardSize];
+           
             _pieceGroundStack = new Dictionary<Piece, GroundStack>();
             _positionPiece = new Dictionary<Vector2Int, Piece>(); 
-            _team1 = redPlayer.Team;
-            _team2 = bluePlayer.Team;
                         
             _blueExtension = new GroundStack[_boardSize];
             _redExtension = new GroundStack[_boardSize];
+            
             foreach (var stack in boardObject.GetComponentsInChildren<GroundStack>())
             {
                 int x = stack.GridPos.x;
@@ -199,7 +195,7 @@ namespace Game.Scripts
 
         private void RandomSetupTeamPieces()
         {
-            usedPositions = new HashSet<Vector2Int>();
+            _usedPositions = new HashSet<Vector2Int>();
             SetupRandomTeam(redPlayer);
             SetupRandomTeam(bluePlayer);
         }
@@ -216,7 +212,7 @@ namespace Game.Scripts
                         Random.Range(2, 8)
                     );
                 }
-                while (!usedPositions.Add(randomPos));
+                while (!_usedPositions.Add(randomPos));
                 SetupPieceIfValid(player, i, randomPos);
             }
         }
@@ -252,7 +248,7 @@ namespace Game.Scripts
         
         public void HideCircles()
         {
-            foreach(GameObject circle in circlePreFabs)
+            foreach(GameObject circle in _circlePreFabs)
             {
                 circle.gameObject.SetActive(false);
             }
@@ -386,9 +382,9 @@ namespace Game.Scripts
             int index = 0;
             foreach(var i in result)
             {
-                if (index >= circlePreFabs.Count) break;
+                if (index >= _circlePreFabs.Count) break;
                 
-                var circle = circlePreFabs[index];
+                var circle = _circlePreFabs[index];
                 circle.name = "circle" + index;
                 circle.transform.position = ToBoardCoordinate(i) + Vector3.up * .11f;
                 circle.gameObject.SetActive(true);
@@ -474,11 +470,11 @@ namespace Game.Scripts
                 
                 GroundStack stack = GetStack(possiblePosition);
 
-                if (index >= circlePreFabs.Count) break;
+                if (index >= _circlePreFabs.Count) break;
                 
-                var circle = circlePreFabs[index];
-                circlePreFabs[index].transform.position = ToBoardCoordinate(stack);
-                circlePreFabs[index].gameObject.SetActive(true);
+                var circle = _circlePreFabs[index];
+                _circlePreFabs[index].transform.position = ToBoardCoordinate(stack);
+                _circlePreFabs[index].gameObject.SetActive(true);
                 _circleStack.Add(circle, stack);
                 index++;
             }
@@ -489,7 +485,7 @@ namespace Game.Scripts
             Vector2Int myPos = piece.Stack.GridPos;
             int index = 0;
             
-            if (index >= circlePreFabs.Count) return;
+            if (index >= _circlePreFabs.Count) return;
 
         }
         #endregion
