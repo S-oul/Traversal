@@ -6,15 +6,14 @@ namespace Game.Scripts
     {
         [SerializeField] private BoardManager boardManager;
         
-        [SerializeField] private Player p1;
-        [SerializeField] private Player p2;
+        [SerializeField] private Player bluePlayer;
+        [SerializeField] private Player redPlayer;
         private void Start()
         {
         }
         public void StartGame()
         {
             print("Starting game");
-            
         }
     }
 }
