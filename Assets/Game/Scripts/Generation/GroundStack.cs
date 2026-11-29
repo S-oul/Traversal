@@ -5,7 +5,7 @@ public class GroundStack : MonoBehaviour
 {
     private const float SPACE_BETWEEN_TILES = 0.25f;
     private const int MAX_LEVEL = 30;
-    const string COL = "abcdefghji";
+    const string COL = "abcdefghij";
 
     private Vector2Int gridPos;
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -57,6 +58,12 @@ namespace Game.Scripts
         }
         #endregion
 
+        #region Events
+
+            public Action<String> OnPlayerMove; 
+
+        #endregion
+
         private void Start()
         {
             GameObject container = new GameObject("CirclesContainer"); 
@@ -71,6 +78,8 @@ namespace Game.Scripts
                 _circlePreFabs.Add(circle);
             }
             // SetUpBoard();
+
+            OnPlayerMove += (str) => { print(str);};
         }
 
         public void OnPieceOut(Piece piece)
@@ -262,10 +271,12 @@ namespace Game.Scripts
             _pieceGroundStack[piece] = newStack;
             _positionPiece[newStack.GridPos] = piece;
             
+            string oldPos = piece.toAlphabet();
+
             piece.Stack = newStack;
             piece.transform.position = ToBoardCoordinatePiece(piece, newStack);
 
-            print(piece.toAlphabet());
+            OnPlayerMove?.Invoke(oldPos + "/" + piece.toAlphabet());
         }
 
         private static readonly (int dx, int dy)[] Directions = 
