@@ -6,9 +6,15 @@ namespace Game.Scripts
     public class GameManager : MonoBehaviour
     {
         [SerializeField] private BoardManager boardManager;
-        [SerializeField] private GameParameters parameters;
-        
-        
+        [SerializeField] private GameParameters _parameters;
+
+        public GameParameters parameters
+        {
+            get => _parameters;
+            set => _parameters = value;
+        }
+
+
         public void StartGame()
         {
             print("Starting game");
