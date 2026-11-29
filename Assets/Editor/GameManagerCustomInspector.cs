@@ -3,7 +3,6 @@ using UnityEditor;
 using UnityEngine;
 
 [CustomEditor(typeof(GameManager))]
-[CanEditMultipleObjects]
 public class GameManagerCustomInspector : Editor
 {
     GameManager _refScript;

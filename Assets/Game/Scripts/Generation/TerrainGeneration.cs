@@ -510,6 +510,4 @@ public enum TerrainGenerationType
     DeepForest,
     Everest,
     Flat,
-
-
 }
