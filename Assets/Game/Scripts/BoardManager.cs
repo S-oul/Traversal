@@ -7,7 +7,7 @@ using Random = UnityEngine.Random;
 
 namespace Game.Scripts
 {
-    public class BoardManager : MonoBehaviour
+    public class BoardManager : Manager<BoardManager>
     {
         #region variables
         [SerializeField] private TerrainGeneration generator; 
@@ -65,10 +65,21 @@ namespace Game.Scripts
 
         #region Events
 
-            public Action<String> OnPlayerMove; 
+            public Action<String> OnPlayerMove;
 
         #endregion
+        public override void Awake()
+        {
+            base.Awake();
 
+            if(Client.Instance != null)
+            OnPlayerMove += Client.Instance.SendTurn;
+        }
+        void OnDisable()
+        {
+            if(Client.Instance != null)
+            OnPlayerMove -= Client.Instance.SendTurn;
+        }
         private void Start()
         {
             GameObject container = new GameObject("CirclesContainer"); 
@@ -282,6 +293,27 @@ namespace Game.Scripts
             piece.transform.position = ToBoardCoordinatePiece(piece, newStack);
 
             OnPlayerMove?.Invoke(oldPos + "/" + piece.toAlphabet());
+        }
+        public void UpdatePiecePositionSilent(string move)
+        {
+            var splitted = move.Split("/");
+            var stack = splitted[0][1..] ;
+            Vector2Int pos = GroundStack.FromAlgebraicNotation(stack);
+
+            Piece piece = _positionPiece[pos];
+
+            if (_pieceGroundStack.TryGetValue(piece, out GroundStack oldStack)) _positionPiece.Remove(oldStack.GridPos);
+           
+
+            var newPos = GroundStack.FromAlgebraicNotation(splitted[1]);
+            
+            var newStack = board[newPos.x,newPos.y];
+
+            _pieceGroundStack[piece] = newStack;
+            _positionPiece[newStack.GridPos] = piece;
+            
+            piece.Stack = newStack;
+            piece.transform.position = ToBoardCoordinatePiece(piece, newStack);
         }
 
         private static readonly (int dx, int dy)[] Directions = 

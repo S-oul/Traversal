@@ -1,11 +1,12 @@
 using ENet6;
+using Game.Scripts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using static Protocols.Protocole;
-public class Client : MonoBehaviour
+public class Client : Manager<Client>
 {
     public TMP_InputField hostIP_Field;
     public TMP_InputField playerName_Field;
@@ -137,8 +138,9 @@ public class Client : MonoBehaviour
                 }
             case Opcode.A_PlayerMove:
                 {   
-                    packet_PlayerTurn turn = packet_PlayerTurn.Deserialize(bytes.ToList(),offset); 
-                    print("Turn : " + turn.turnNumber + " move : " + turn.move);
+                    packet_PlayerTurn turn = packet_PlayerTurn.Deserialize(bytes.ToList(),offset);
+
+                    BoardManager.Instance.UpdatePiecePositionSilent(turn.move);
                     break;
                 }
         }
@@ -167,6 +169,20 @@ public class Client : MonoBehaviour
         piece[UnityEngine.Random.Range(0,3)].ToString()
         +col[UnityEngine.Random.Range(0,10)]
         +UnityEngine.Random.Range(1,11);
+
+        List<byte> data = new List<byte>();
+        packet.Serialize(ref data);
+
+        Packet EnetPacket = default;
+        EnetPacket.Create(data.ToArray(), PacketFlags.Reliable);
+        serverPeer.Value.Send(0, ref EnetPacket);
+    }    
+    public void SendTurn(string move)
+    {
+        packet_PlayerTurn packet = new();
+        
+        packet.turnNumber = (ushort) UnityEngine.Random.Range(0,65536);
+        packet.move = move;
 
         List<byte> data = new List<byte>();
         packet.Serialize(ref data);
