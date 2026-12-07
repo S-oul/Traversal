@@ -389,7 +389,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Client
   hostIP_Field: {fileID: 2025953754}
   playerName_Field: {fileID: 1862009819}
-  _terrainGeneration: {fileID: 0}
 --- !u!4 &302562383
 Transform:
   m_ObjectHideFlags: 0
@@ -1889,7 +1888,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1395284699
 MonoBehaviour:
   m_ObjectHideFlags: 0

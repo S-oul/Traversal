@@ -299,7 +299,7 @@ namespace Game.Scripts
             var splitted = move.Split("/");
             var stack = splitted[0][1..] ;
             Vector2Int pos = GroundStack.FromAlgebraicNotation(stack);
-
+            print("Receive Pos : " + pos);
             Piece piece = _positionPiece[pos];
 
             if (_pieceGroundStack.TryGetValue(piece, out GroundStack oldStack)) _positionPiece.Remove(oldStack.GridPos);

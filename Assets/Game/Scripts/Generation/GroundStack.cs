@@ -51,7 +51,8 @@ public class GroundStack : MonoBehaviour
     public static Vector2Int FromAlgebraicNotation(string not)
     {
         int y = COL.IndexOf(not[0]);
-        int x = int.Parse(not[1..]);
+        string r = "";
+        int x = int.Parse(r+not[1]);
 
         return new Vector2Int(x,y); 
     }
