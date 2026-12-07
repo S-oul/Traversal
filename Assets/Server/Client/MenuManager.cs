@@ -13,8 +13,9 @@ public class SceneMerger : MonoBehaviour
     public TMP_InputField input_Name;
     public TMP_Text host_Button;
 
-    public List<GameObject> ToDesac = new();
-
+    public List<GameObject> ToDeactivate = new();
+    public List<GameObject> ToActivate = new();
+    
     Client client;
 
     bool _doIHost = false;
@@ -27,8 +28,9 @@ public class SceneMerger : MonoBehaviour
 
         input_Name.interactable = !_doIHost;
 
-        ToDesac.ForEach(x => x.SetActive(!x.activeSelf));
-
+        ToDeactivate.ForEach(x => x.SetActive(!x.activeSelf));
+        ToActivate.ForEach(x => x.SetActive(_doIHost));
+        
         if(_doIHost) 
         {
             host_Button.text = "Stop Host";
