@@ -20,20 +20,23 @@ public class SceneMerger : MonoBehaviour
     
     public string timePace;
     public string terrainType;
-
+    public string sideStart;
+    
     public List<GameObject> toDeactivate = new();
     public List<GameObject> toActivate = new();
     
     private Client _client;
     private bool _isHost;
 
-    public void HostOrNot()
+    public void OnHostButtonClick()
     {
         string username = inputUsername.text;
         
+
         _client ??= FindAnyObjectByType<Client>();
         
         Debug.Log("[USERNAME] :" + username);
+        
 
         if (username != null)
         {
@@ -65,9 +68,13 @@ public class SceneMerger : MonoBehaviour
 
     public void OnStartButtonClick()
     {
-        timePace = timePaceChoice.itemText.ToString();
-        terrainType = terrainTypesChoice.itemText.ToString();
-        Debug.Log("parameters = " + timePace + ", " + terrainType);
+        timePace = timePaceChoice.options[timePaceChoice.value].text;
+        terrainType = terrainTypesChoice.options[terrainTypesChoice.value].text;
+        sideStart = sideStartChoice.options[sideStartChoice.value].text;
+        
+        Debug.Log("[TIMEPACE] :" + timePace);
+        Debug.Log("[TERRAIN TYPE] :" + terrainType);
+        Debug.Log("[SIDE START] :" + sideStart);
     }
 
     public void Start()
