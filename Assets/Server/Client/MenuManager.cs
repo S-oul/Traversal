@@ -3,55 +3,79 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class SceneMerger : MonoBehaviour
 {
 
-    public string ServerScene;
-    public string LoggerSceneName;
+    public string serverScene;
+    public string loggerSceneName;
     
-    public TMP_InputField input_Name;
-    public TMP_Text host_Button;
-
-    public List<GameObject> ToDeactivate = new();
-    public List<GameObject> ToActivate = new();
+    public TMP_InputField inputUsername;
+    public TMP_Text hostButton;
     
-    Client client;
+    public TMP_Dropdown timePaceChoice;
+    public TMP_Dropdown terrainTypesChoice;
+    public TMP_Dropdown sideStartChoice;
+    
+    public string timePace;
+    public string terrainType;
 
-    bool _doIHost = false;
+    public List<GameObject> toDeactivate = new();
+    public List<GameObject> toActivate = new();
+    
+    private Client _client;
+    private bool _isHost;
 
     public void HostOrNot()
     {
-        client ??= FindAnyObjectByType<Client>();
-
-        _doIHost = !_doIHost;
-
-        input_Name.interactable = !_doIHost;
-
-        ToDeactivate.ForEach(x => x.SetActive(!x.activeSelf));
-        ToActivate.ForEach(x => x.SetActive(_doIHost));
+        string username = inputUsername.text;
         
-        if(_doIHost) 
+        _client ??= FindAnyObjectByType<Client>();
+        
+        Debug.Log("[USERNAME] :" + username);
+
+        if (username != null)
         {
-            host_Button.text = "Stop Host";
-            SceneManager.LoadScene(ServerScene,LoadSceneMode.Additive);
-            client.ConnectToLocal();
+            _isHost = !_isHost;
+
+            inputUsername.interactable = !_isHost;
+            
+            toDeactivate.ForEach(x => x.SetActive(!x.activeSelf));
+            toActivate.ForEach(x => x.SetActive(_isHost));
+            
+            if(_isHost) 
+            {
+                hostButton.text = "Stop Host";
+                SceneManager.LoadScene(serverScene, LoadSceneMode.Additive);
+                _client.ConnectToLocal();
+            }
+            else
+            {
+                hostButton.text = "Host";
+                _client.Disconnect();
+                SceneManager.UnloadSceneAsync(serverScene);
+            } 
         }
         else
         {
-            host_Button.text = "Host";
-            client.Disconnect();
-            SceneManager.UnloadSceneAsync(ServerScene);
-        } 
+            Debug.Log("Username is empty");
+        }
     }
 
+    public void OnStartButtonClick()
+    {
+        timePace = timePaceChoice.itemText.ToString();
+        terrainType = terrainTypesChoice.itemText.ToString();
+        Debug.Log("parameters = " + timePace + ", " + terrainType);
+    }
 
     public void Start()
     {
-        Scene loggerScene = SceneManager.GetSceneByName(LoggerSceneName);
+        Scene loggerScene = SceneManager.GetSceneByName(loggerSceneName);
         if (!loggerScene.isLoaded)
         {
-            SceneManager.LoadScene(LoggerSceneName, LoadSceneMode.Additive);
+            SceneManager.LoadScene(loggerSceneName, LoadSceneMode.Additive);
         }
     }
 }

@@ -16,17 +16,4 @@
         Blue,
         Red,
     }
-    
-    public class InputGameParameters
-    {
-        public int BaseTime;
-        public int GainTime;
-        public StartPlayerChoice Choice;
-        public TerrainGenerationType TerrainType;
-        
-        public InputGameParameters()
-        {
-            
-        }
-    }
 }
