@@ -163,11 +163,11 @@ namespace Game.Scripts
             }
 
 
-            for (int y = 9; y >= 0; y--)
+            for (int x = 9; x >= 0; x--)
             {
                 int emptyCount = 0;
 
-                for (int x = 0; x < 10; x++)
+                for (int y = 0; y < 10; y++)
                 {
                     if (positions.Contains(new Vector2Int(x, y)))
                     {
@@ -192,7 +192,7 @@ namespace Game.Scripts
                 if (emptyCount > 0)
                     fen.Append(emptyCount);
 
-                if (y > 0)
+                if (x > 0)
                     fen.Append('/');
             }
             FEN_Notation = fen.ToString();
@@ -299,15 +299,29 @@ namespace Game.Scripts
             var splitted = move.Split("/");
             var stack = splitted[0][1..] ;
             Vector2Int pos = GroundStack.FromAlgebraicNotation(stack);
-            print("Receive Pos : " + pos);
-            Piece piece = _positionPiece[pos];
+            //print("Receive Pos : " + pos);
+
+
+            var newPos = GroundStack.FromAlgebraicNotation(splitted[1][1..]);
+            var newStack = board[newPos.x,newPos.y];
+
+            Piece piece;
+
+            if(!_positionPiece.TryGetValue(pos, out piece))
+            {
+                string r = "";
+                foreach(var p in _positionPiece)
+                {
+                    r += p.Value + " " + p.Key + "\n";
+                }
+                print(r);
+                return;
+            }
 
             if (_pieceGroundStack.TryGetValue(piece, out GroundStack oldStack)) _positionPiece.Remove(oldStack.GridPos);
            
 
-            var newPos = GroundStack.FromAlgebraicNotation(splitted[1]);
-            
-            var newStack = board[newPos.x,newPos.y];
+
 
             _pieceGroundStack[piece] = newStack;
             _positionPiece[newStack.GridPos] = piece;
